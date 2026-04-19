@@ -1,0 +1,39 @@
+cd ~/IoTGoat/docker
+docker compose up -d
+
+docker ps
+
+cd ~/IoTGoat/code
+bash 00_setup_check.sh
+
+# Terminal 1
+bash 01_master_collector.sh normal 600
+
+# Terminal 2 — do nothing, just let it run idle
+
+# Terminal 1
+bash 01_master_collector.sh attack_scan 600
+
+# Terminal 2
+bash 02_inject_scenarios.sh attack_scan
+
+# Terminal 1
+bash 01_master_collector.sh attack_bruteforce 600
+
+# Terminal 2
+bash 02_inject_scenarios.sh attack_bruteforce
+
+# Terminal 1
+bash 01_master_collector.sh attack_cmdi 600
+
+# Terminal 2
+bash 02_inject_scenarios.sh attack_cmdi
+
+# Terminal 1
+bash 01_master_collector.sh highload 600
+
+# Terminal 2
+bash 02_inject_scenarios.sh highload
+
+after everything completes run 
+python3 03_verify_session.py --all

@@ -1,0 +1,28 @@
+# Sensitive config — never commit
+code/module2/config.env
+
+# Session data — large files, generated locally
+code/module2/sessions/
+
+# Pcap files — too large for git
+*.pcap
+
+# Python virtual environment
+code/cbf_env/
+cbf_env/
+venv/
+env/
+.env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Temp files
+*.log
+net_tmp.csv
+
+# CBF output — generated, not source
+code/module3/cbf_output/
